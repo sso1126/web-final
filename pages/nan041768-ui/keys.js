@@ -1,0 +1,2 @@
+const PIXABAY_KEY = "30949177-ffa48d3f756cc53b789b33e2b";
+

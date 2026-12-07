@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>내 플러스원 - 과몰입보드</title>
+   <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+   <!-- 상단 네비게이션 -->
+   <header class="header">
+      <div class="header-inner">
+         <a href="../../index.html" class="logo">과몰입보드</a>
+         <nav class="nav">
+            <a href="../../index.html">보드</a>
+            <a href="../../boxoffice.html">박스오피스</a>
+            <a href="./index.html" class="active">내 플러스원</a>
+            <a href="../../pages.html">동료 페이지</a>
+            <a href="../../about.html">고지</a>
+         </nav>
+      </div>
+   </header>
+
+   <main class="container">
+
+      <!-- 검색, 태그 영역 (메인 보드처럼 좌측 정렬) -->
+      <section class="controls">
+         <form class="search-form" id="searchForm">
+            <input type="text" id="searchInput" placeholder="분위기 키워드 검색 후 Enter" autocomplete="off" />
+            <button type="submit" class="btn-outline">검색</button>
+         </form>
+
+         <div class="tag-list" id="tagList">
+            <button type="button" class="tag-btn">#밤하늘</button>
+            <button type="button" class="tag-btn">#우주</button>
+            <button type="button" class="tag-btn">#네온</button>
+         </div>
+      </section>
+
+      <!-- 개수 표시, 찜 초기화 -->
+      <div class="status-bar">
+         <p class="count-text" id="countText">이미지 3장, 찜 1장</p>
+         <button type="button" class="btn-outline" id="clearLikesBtn">찜 모두 지우기</button>
+      </div>
+
+
+      <!-- 카드 보드 그리드 -->
+      <section class="card-grid" id="cardGrid">
+         <!-- 기본 카드 -->
+         <article class="card">
+            <div class="card-thumb">
+               <img src="https://via.placeholder.com/400x300" alt="밤하늘 이미지" />
+               <a href="#" class="origin-badge" target="_blank">원본보기</a>
+            </div>
+            <div class="card-body">
+               <h2 class="card-keyword">밤하늘</h2>
+               <p class="card-date">2026.00.00</p>
+               <button type="button" class="like-btn">♥</button>
+            </div>
+         </article>
+
+         <!-- 찜(좋아요) 선택된 상태 예시: liked 클래스 추가 -->
+         <article class="card liked"> <!-- 모든 카드 공통 기본 디자인 & 찜 상태 디자인 동시 적용 -->
+            <div class="card-thumb"> <!--사진&'원본보기' 배지를 감싸는 이미지 전용 박스-->
+               <img src="https://via.placeholder.com/400x300" alt="우주 이미지" />
+               <a href="이동링크" class="origin-badge" target="_blank">원본보기</a> <!--새 탭에서 열기 _blank-->
+            </div>
+            <div class="card-body">
+               <h2 class="card-keyword">우주</h2>
+               <p class="card-date">2026.00.00</p>
+               <button type="button" class="like-btn">♥</button>
+            </div>
+         </article>
+
+         <!-- 기본 카드 -->
+         <article class="card">
+            <div class="card-thumb">
+               <img src="https://via.placeholder.com/400x300" alt="네온 이미지" />
+               <a href="이동링크" class="origin-badge" target="_blank">원본보기</a>
+            </div>
+            <div class="card-body">
+               <h2 class="card-keyword">네온</h2>
+               <p class="card-date">2026.00.00</p>
+               <button type="button" class="like-btn">♥</button>
+            </div>
+         </article>
+      </section>
+   </main>
+
+   <script src="keys.js"></script>
+   <script src="app.js"></script>
+</body>
+
+</html>
