@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전국 식당 지도</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <h1>전국 식당 찾기</h1>
+    <p class="sub-desc">지역과 식당명으로 검색하고, 목록을 클릭해 지도에서 위치를 확인합니다.</p>
+
+    <div class="food-controls">
+      <label for="foodRegion">지역</label>
+      <input id="foodRegion" type="search" value="대전" placeholder="예: 대전, 유성구, 서울 강남구">
+      <label for="foodQuery">식당명</label>
+      <input id="foodQuery" type="search" placeholder="예: 칼국수, 스타벅스">
+      <label class="food-check"><input id="foodOpenOnly" type="checkbox" checked> 영업 중만</label>
+      <button id="foodSearchBtn" type="button">검색</button>
+      <span id="foodCount">0곳</span>
+    </div>
+
+    <div id="foodMap" class="food-map" aria-label="식당 지도"></div>
+    <ul id="foodList" class="food-list"></ul>
+    <button id="foodMore" class="food-more" type="button" hidden>더 보기</button>
+  </main>
+
+  <footer id="site-footer">
+    <p>식당 자료: 행정안전부 식품 일반음식점 조회서비스(공공데이터포털) · 지도: Leaflet / OpenStreetMap</p>
+  </footer>
+
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/proj4@2.9.0/dist/proj4.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
