@@ -6,6 +6,8 @@ const CONFIG = {
   MY_ID: "sso1126",         // 내 GitHub 아이디(소문자). 내 플러스원 메뉴가 pages/MY_ID/ 로 감
   PAGES: [                  // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
     { id: "ahneunsue-prog", name: "영화 OST 검색" },
-    { id: "web-final-imzero281", name: "옷씨" }
+    { id: "web-final-imzero281", name: "옷씨" },
+    { id: "web-final-030-4aud", name: "SNS 인증" },
+    { id: "web-final-nan041768-ui", name: "과몰입보드" }
   ]
 };

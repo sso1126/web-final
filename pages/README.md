@@ -1,10 +1,10 @@
 # 사이트 이름
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (무엇을, 누구에게)
-- 만든 사람 : 이름(GitHub 아이디)
-- 사이트 주소 : https://내아이디.github.io/web-final/
-- 저장소 주소 : https://github.com/내아이디/web-final
-- Velog 글 : https://velog.io/@내아이디/...
+- 한 줄 소개 : ChromaCel은 포스터의 색상과 분위기를 바탕으로 애니메이션 영화를 찾고 싶은 사람들에게, 취향에 맞는 작품을 추천해 주는 영화 추천 사이트입니다.
+- 만든 사람 : 전소영(sso1126)
+- 사이트 주소 : https://sso1126.github.io/web-final/
+- 저장소 주소 : https://github.com/sso1126/web-final
+- Velog 글 : https://velog.io/@sso1126/...
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
 ## 페이지
@@ -13,7 +13,7 @@
 | 보드 | index.html, board.js, board.css | |
 | 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | |
 | 상세 | detail.html, detail.js, detail.css | |
-| 플러스원 | pages/내아이디/ | |
+| 플러스원 | pages/sso1126/ | |
 
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
