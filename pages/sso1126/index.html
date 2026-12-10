@@ -1,149 +1,131 @@
 
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLUS ONE | RE:PLAY</title>
 
-  <title>PLUS ONE | ANIMOTION</title>
-
-  <!-- 기존 공용 CSS -->
   <link rel="stylesheet" href="../../common.css">
-
-  <!-- 플러스원 전용 CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!-- 공용 헤더 -->
   <header id="site-header"></header>
 
   <main class="plusone">
 
-
-    <!-- 페이지 소개 -->
     <section class="intro">
-      <p>오늘의 기분에 어울리는 애니메이션 한 편을 찾아보세요.</p>
+      <p class="intro-label">COLOR PALETTE MOVIE FINDER</p>
+      <h1>색으로 발견하는 애니메이션</h1>
+      <p>
+        마음에 드는 색상을 선택해 보세요.<br>
+        영화 포스터의 색상 팔레트를 분석해 어울리는 작품을 찾아드려요.
+      </p>
     </section>
 
-
-    <!-- 키워드 검색 -->
-    <section class="search-section">
-
-      <form id="searchForm" class="search-form">
-
-        <input
-          type="search"
-          id="keyword"
-          placeholder="예) 몽환적인, 힐링, 판타지..."
-          autocomplete="off"
-          aria-label="분위기 및 장르 검색"
-        >
-
-        <button type="submit" id="searchBtn">
-          추천받기
-        </button>
-
-      </form>
-
-      <p class="keyword-guide">
-        어떤 분위기의 영화를 보고 싶나요?
+    <section class="color-section">
+      <h2>어떤 색을 좋아하시나요?</h2>
+      <p class="section-description">
+        아래 색상을 선택하거나 원하는 색을 직접 골라보세요.
       </p>
 
-      <!-- 키워드 버튼 -->
-      <div class="keyword-list" id="keywordList">
-
-        <button type="button" class="keyword-chip" data-keyword="몽환적인">
-          몽환적인
+      <div class="color-list" id="colorList">
+        <button type="button" class="color-chip active"
+          data-color="#EFA8C5" style="--chip-color:#EFA8C5">
+          <span></span>핑크
         </button>
 
-        <button type="button" class="keyword-chip" data-keyword="힐링">
-          힐링
+        <button type="button" class="color-chip"
+          data-color="#E65B55" style="--chip-color:#E65B55">
+          <span></span>레드
         </button>
 
-        <button type="button" class="keyword-chip" data-keyword="판타지">
-          판타지
+        <button type="button" class="color-chip"
+          data-color="#F2A15A" style="--chip-color:#F2A15A">
+          <span></span>오렌지
         </button>
 
-        <button type="button" class="keyword-chip" data-keyword="로맨스">
-          로맨스
+        <button type="button" class="color-chip"
+          data-color="#F1D15B" style="--chip-color:#F1D15B">
+          <span></span>옐로
         </button>
 
-        <button type="button" class="keyword-chip" data-keyword="모험">
-          모험
+        <button type="button" class="color-chip"
+          data-color="#79B77B" style="--chip-color:#79B77B">
+          <span></span>그린
         </button>
 
-        <button type="button" class="keyword-chip" data-keyword="슬픈">
-          슬픈
+        <button type="button" class="color-chip"
+          data-color="#6B9ED6" style="--chip-color:#6B9ED6">
+          <span></span>블루
         </button>
 
-        <button type="button" class="keyword-chip" data-keyword="따뜻한">
-          따뜻한
+        <button type="button" class="color-chip"
+          data-color="#A58BCB" style="--chip-color:#A58BCB">
+          <span></span>퍼플
         </button>
 
-        <button type="button" class="keyword-chip" data-keyword="신비로운">
-          신비로운
+        <button type="button" class="color-chip"
+          data-color="#42434A" style="--chip-color:#42434A">
+          <span></span>블랙
         </button>
-
-        <button type="button" class="keyword-chip" data-keyword="코미디">
-          코미디
-        </button>
-
-        <button type="button" class="keyword-chip" data-keyword="성장">
-          성장
-        </button>
-
       </div>
 
+      <div class="custom-color">
+        <label for="customColor">직접 색상 선택</label>
+        <input type="color" id="customColor" value="#EFA8C5">
+        <span id="selectedColorText">#EFA8C5</span>
+      </div>
+
+      <button type="button" id="searchBtn" class="search-btn">
+        이 색상으로 애니메이션 찾기
+      </button>
     </section>
 
-
-    <!-- 검색 결과 -->
     <section class="result-section">
-
       <div class="result-heading">
-        <h2 id="resultTitle">추천 애니메이션</h2>
-        <p id="resultCount">키워드를 선택해 보세요.</p>
+        <div>
+          <p class="result-label">COLOR MATCHING</p>
+          <h2 id="resultTitle">추천 애니메이션</h2>
+          <p id="resultCount">원하는 색상을 선택해 보세요.</p>
+        </div>
+
+        <div class="selected-color-preview" id="selectedColorPreview"></div>
       </div>
 
       <div id="movieResults" class="movie-grid"></div>
 
+      <p id="loadingMessage" class="loading-message" aria-live="polite"></p>
+
+      <button type="button" id="moreBtn" class="more-btn" hidden>
+        더 많은 영화 보기
+      </button>
     </section>
 
-
-    <!-- 찜한 영화 -->
     <section class="liked-section">
-
       <h2>MY FAVORITE ♡</h2>
-      <p>마음에 드는 영화를 모아보세요.</p>
-
+      <p>마음에 드는 애니메이션을 모아보세요.</p>
       <div id="likedResults" class="movie-grid"></div>
-
     </section>
 
   </main>
 
-
-  <!-- 영화 상세 정보 -->
   <dialog id="movieDialog" class="movie-dialog">
-
     <button type="button" id="closeDialog" class="close-dialog"
       aria-label="닫기">×</button>
-
     <div id="dialogContent"></div>
-
   </dialog>
 
-  <!-- 공용 푸터 -->
   <footer id="site-footer"></footer>
 
-
-  <!-- 스크립트는 순서대로 불러오기 -->
   <script src="../../config.js"></script>
   <script src="keys.js"></script>
   <script src="../../common.js"></script>
-  <script src="app.js"></script>
 
+  <!-- 포스터 색상 팔레트 추출 라이브러리 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.2/color-thief.min.js"></script>
+
+  <script src="app.js"></script>
 </body>
 </html>
