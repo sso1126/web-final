@@ -38,13 +38,21 @@
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-| | |
+| nan041768-ui | https://nan041768-ui.github.io/web-final/pages/nan041768-ui/ |
+| 030-4aud | https://030-4aud.github.io/web-final/pages/030-4aud/ |
+| imzero281 | https://imzero281.github.io/web-final/pages/imzero281/ |
+| juntaebang882 | https://juntaebang882.github.io/web-final/pages/juntaebang882/ |
+| iyun31013-crypto | https://iyun31013-crypto.github.io/web-final/pages/iyun31013-crypto/index.html |
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
-| | | |
+| ahneunsue-prog | Movie & Music : 영화 OST 검색 | https://ahneunsue-prog.github.io/web-final/pages/ahneunsue-prog/ |
+| nan041768-ui | 과몰입보드 | https://nan041768-ui.github.io/web-final/pages/nan041768-ui/ |
+| 030-4aud | SNS 인증 | https://030-4aud.github.io/web-final/pages/030-4aud/ |
+| imzero281 | 옷씨 | https://imzero281.github.io/web-final/pages/imzero281/ |
+| juntaebang882 | 전국 식당 지도 | https://juntaebang882.github.io/web-final/pages/juntaebang882/ |
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 :

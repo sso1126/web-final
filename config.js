@@ -8,6 +8,7 @@ const CONFIG = {
     { id: "ahneunsue-prog", name: "영화 OST 검색" },
     { id: "web-final-imzero281", name: "옷씨" },
     { id: "web-final-030-4aud", name: "SNS 인증" },
-    { id: "web-final-nan041768-ui", name: "과몰입보드" }
+    { id: "web-final-nan041768-ui", name: "과몰입보드" },
+    { id: "web-final-juntaebang882", name: "전국 식당 지도" },
   ]
 };
