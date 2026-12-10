@@ -1,0 +1,72 @@
+.food-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.food-controls input[type="search"] {
+  flex: 1;
+  min-width: 140px;
+}
+
+.food-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.food-map {
+  width: 100%;
+  height: 420px;
+  border: 1px solid #d0d7de;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.food-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.food-card {
+  padding: 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.food-card:hover {
+  background: #f6f8fa;
+}
+
+.food-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.food-card p {
+  margin: 2px 0;
+}
+
+.food-nocoord {
+  color: #8c959f;
+  font-size: 0.85rem;
+}
+
+.food-status {
+  padding: 12px;
+  color: #57606a;
+}
+
+.food-more {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 24px;
+  cursor: pointer;
+}
