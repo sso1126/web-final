@@ -1,0 +1,3 @@
+const KEYS = {
+  FOOD_KEY: "55f656c9a8ecf545c474f632290bfbbf1ba553e1cdc4c0967f30352fee1847fa"
+};
