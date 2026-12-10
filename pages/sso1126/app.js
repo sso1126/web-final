@@ -1,6 +1,5 @@
-
 /* =================================
-   RE:PLAY - COLOR PALETTE
+   ChromaCel - COLOR PALETTE
 ================================= */
 
 /* 플러스원 전용 사이트 이름 */
@@ -8,7 +7,7 @@
 const siteName = document.querySelector("#site-header .site-name");
 
 if (siteName) {
-  siteName.textContent = "RE:PLAY";
+  siteName.textContent = "ChromaCel";
 }
 
 /* HTML 요소 가져오기 */
