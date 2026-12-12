@@ -1,17 +1,12 @@
-/* =================================
-   ChromaCel - COLOR PALETTE
-================================= */
-
 /* 플러스원 전용 사이트 이름 */
-
 const siteName = document.querySelector("#site-header .site-name");
 
 if (siteName) {
   siteName.textContent = "ChromaCel";
 }
 
-/* HTML 요소 가져오기 */
 
+/* HTML 요소 가져오기 */
 const colorList = document.getElementById("colorList");
 const customColor = document.getElementById("customColor");
 const selectedColorText = document.getElementById("selectedColorText");
@@ -30,8 +25,8 @@ const movieDialog = document.getElementById("movieDialog");
 const dialogContent = document.getElementById("dialogContent");
 const closeDialog = document.getElementById("closeDialog");
 
-/* 기본 설정 */
 
+/* 기본 설정 */
 const IMAGE_URL = "https://image.tmdb.org/t/p/w342";
 const POSTER_COUNT = 6;
 const PAGES_PER_BATCH = 3;
@@ -46,11 +41,9 @@ let isLoading = false;
 let hasSearched = false;
 
 /* 색상 팔레트 저장 공간 */
-
 const paletteCache = new Map();
 
 /* 찜 목록 불러오기 */
-
 let likedMovies = [];
 
 try {
@@ -66,9 +59,6 @@ try {
 }
 
 /* 공통 함수 */
-
-/* HTML 특수문자 처리 */
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => {
     const entities = {
@@ -84,7 +74,6 @@ function escapeHTML(value) {
 }
 
 /* RGB 배열을 HEX 색상으로 변환 */
-
 function rgbToHex(rgb) {
   return "#" + rgb
     .map(value => Math.round(value).toString(16).padStart(2, "0"))
@@ -93,7 +82,6 @@ function rgbToHex(rgb) {
 }
 
 /* HEX 색상을 RGB 배열로 변환 */
-
 function hexToRgb(hex) {
   const value = hex.replace("#", "");
 
@@ -105,7 +93,6 @@ function hexToRgb(hex) {
 }
 
 /* 두 색상의 거리 계산 */
-
 function colorDistance(color1, color2) {
   const r = color1[0] - color2[0];
   const g = color1[1] - color2[1];
@@ -115,13 +102,11 @@ function colorDistance(color1, color2) {
 }
 
 /* 포스터 이미지 주소 */
-
 function getPosterUrl(path) {
   return path ? IMAGE_URL + path : "";
 }
 
 /* 포스터에서 색상 팔레트 추출 */
-
 function getPosterPalette(movie) {
   if (paletteCache.has(movie.id)) {
     return paletteCache.get(movie.id);
@@ -167,7 +152,6 @@ function getPosterPalette(movie) {
 }
 
 /* 영화 한 묶음의 포스터 색상 분석 */
-
 async function analyzeMovies(movies) {
   let index = 0;
 
@@ -191,7 +175,6 @@ async function analyzeMovies(movies) {
 }
 
 /* 선택한 색상과 영화 팔레트의 유사도 계산 */
-
 function getMatchScore(movie) {
   if (!movie.palette || movie.palette.length === 0) {
     return Infinity;
@@ -208,7 +191,6 @@ function getMatchScore(movie) {
 }
 
 /* 유사한 색상 순서로 정렬 */
-
 function sortMoviesByColor() {
   currentMovies.sort((a, b) => {
     return getMatchScore(a) - getMatchScore(b);
@@ -216,7 +198,6 @@ function sortMoviesByColor() {
 }
 
 /* TMDB 영화 페이지 가져오기 */
-
 async function fetchMoviePage(page) {
   const url = tmdbUrl("discover/movie", {
     with_genres: "16",
@@ -237,8 +218,6 @@ async function fetchMoviePage(page) {
 }
 
 /* 다음 영화 묶음 불러오기 */
-
-
 async function loadMoreMovies() {
   if (isLoading || nextPage > totalPages) {
     return;
@@ -327,7 +306,6 @@ async function loadMoreMovies() {
 
 
 /* 영화 검색 시작 */
-
 async function searchMovies() {
   if (isLoading) {
     return;
@@ -367,7 +345,6 @@ async function searchMovies() {
 }
 
 /* 영화 카드 출력 */
-
 function renderMovies(movies, target) {
   target.innerHTML = "";
 
@@ -444,7 +421,6 @@ function renderMovies(movies, target) {
 }
 
 /* 찜 목록 저장 */
-
 function saveLikedMovies() {
   localStorage.setItem(
     "plusone-liked",
@@ -453,7 +429,6 @@ function saveLikedMovies() {
 }
 
 /* 찜하기 */
-
 function toggleLike(movieId) {
   const movie = currentMovies.find(item => {
     return item.id === movieId;
@@ -482,7 +457,6 @@ function toggleLike(movieId) {
 }
 
 /* 영화 상세 정보 */
-
 function openMovieDialog(movieId) {
   const movie = currentMovies.find(item => {
     return item.id === movieId;
@@ -535,7 +509,6 @@ function openMovieDialog(movieId) {
 }
 
 /* 색상 선택 처리 */
-
 function selectColor(color) {
   selectedColor = color.toUpperCase();
 
@@ -552,7 +525,6 @@ function selectColor(color) {
 }
 
 /* 색상 버튼 클릭 */
-
 colorList.addEventListener("click", event => {
   const button = event.target.closest(".color-chip");
 
@@ -564,21 +536,17 @@ colorList.addEventListener("click", event => {
 });
 
 /* 직접 색상 선택 */
-
 customColor.addEventListener("input", () => {
   selectColor(customColor.value);
 });
 
-/* 검색 버튼 */
-
+/* 검색버튼 */
 searchBtn.addEventListener("click", searchMovies);
 
-/* 더 보기 버튼 */
-
+/* 더보기 버튼 */
 moreBtn.addEventListener("click", loadMoreMovies);
 
 /* 영화 카드 클릭 */
-
 function handleMovieClick(event) {
   const likeButton = event.target.closest(".like-btn");
 
@@ -600,7 +568,6 @@ movieResults.addEventListener("click", handleMovieClick);
 likedResults.addEventListener("click", handleMovieClick);
 
 /* 키보드로 영화 카드 열기 */
-
 function handleMovieKeydown(event) {
   if (event.key !== "Enter" && event.key !== " ") {
     return;
@@ -617,13 +584,11 @@ function handleMovieKeydown(event) {
 movieResults.addEventListener("keydown", handleMovieKeydown);
 likedResults.addEventListener("keydown", handleMovieKeydown);
 
-/* 상세 창 닫기 */
-
+/* 상세창 닫기 */
 closeDialog.addEventListener("click", () => {
   movieDialog.close();
 });
 
 /* 처음 화면 설정 */
-
 selectColor(selectedColor);
 renderMovies(likedMovies, likedResults);
