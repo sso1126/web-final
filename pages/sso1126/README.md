@@ -1,6 +1,6 @@
 # 사이트 이름
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : 설렘, 위로, 그리움, 몽환 등 다양한 분위기 키워드를 통해 나의 감성에 어울리는 애니메이션 영화를 발견하는 공간입니다. 키워드로 새로운 작품을 만나고 특별한 이야기를 다시 재생해 보세요
+- 한 줄 소개 : 포스터의 색상과 분위기를 바탕으로 애니메이션 영화를 찾고 싶은 사람들에게, 취향에 맞는 작품을 추천해 주는 영화 추천 사이트입니다.
 - 만든 사람 : 전소영(sso1126)
 - 사이트 주소 : https://sso1126.github.io/web-final/
 - 저장소 주소 : https://github.com/sso1126/web-final
@@ -51,6 +51,7 @@
 | nan041768-ui | 과몰입보드 | https://nan041768-ui.github.io/web-final/pages/nan041768-ui/ |
 | 030-4aud | SNS 인증 | https://030-4aud.github.io/web-final/pages/030-4aud/ |
 | imzero281 | 옷씨 | https://imzero281.github.io/web-final/pages/imzero281/ |
+| iyun31013-crypto | BOX:Best | https://iyun31013-crypto.github.io/web-final/pages/ |
 
 
 ## 첫 사용자 의견과 고친 것
@@ -66,3 +67,8 @@
 관련 파일: app.js, index.html, style.css, keys.js
 키워드 버튼을 누르면 어떤 과정을 통해 영화가 검색되는지
 => 키워드 버튼을 클릭하면 이벤트 리스너가 클릭을 감지하고, 선택한 키워드를 searchMovies 함수에 전달합니다. 이 함수에서 키워드를 TMDB 장르 ID로 변환한 후, common.js의 tmdbUrl 함수로 API 요청 주소를 생성합니다. 이후 fetchJSON 함수로 TMDB에 요청하여 영화 데이터를 가져오고, renderMovies 함수로 화면에 출력합니다.
+
+날짜: 2026 12월 2일
+질문요지: JavaScript의 Map()이 무엇인지 설명, ChromaCel 프로젝트에서 Map을 활용한 캐싱 방식과 사용 이유 이해하기
+답변 요약: JavaScript의 Map을 활용해 영화의 고유 ID(movie.id)를 키로 사용하고, 포스터 색상 분석 결과인 Promise를 값으로 저장했다. has()로 데이터의 존재 여부를 확인하고, get()으로 기존 결과를 가져오며, set()으로 새로운 분석 작업을 저장했다. 이를 통해 동일한 영화의 포스터를 반복해서 분석하는 작업을 줄이고 기존 분석 결과를 재사용할 수 있도록 구현했다.
+관련 파일: app.js: Map을 생성하고 영화별 색상 분석 Promise를 저장 및 조회하는 캐싱 로직이 포함되어 있다. index.html: Color Thief 라이브러리와 app.js를 연결하여 포스터 색상 분석 기능이 실행될 수 있도록 구성했다.
