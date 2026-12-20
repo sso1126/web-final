@@ -8,6 +8,7 @@ const CONFIG = {
     { id: "ahneunsue-prog", name: "영화 OST 검색" },
     { id: "imzero281", name: "옷씨" },
     { id: "030-4aud", name: "SNS 인증" },
-    { id: "nan041768-ui", name: "과몰입보드" }
+    { id: "nan041768-ui", name: "과몰입보드" },
+    { id: "iyun31013-crypto", name: "BOX:Best" }
   ]
 };
